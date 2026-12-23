@@ -12,9 +12,8 @@
 <a href="https://github.com/muhammad-fiaz/FastQueue/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/FastQueue/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/FastQueue/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/FastQueue?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/github.com/muhammad-fiaz/FastQueue/"><img src="https://hits.sh/github.com/muhammad-fiaz/FastQueue.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>A high-performance, production-ready C/C++ job system and thread pool library (C99 and later).</em></p>
 
@@ -100,8 +99,8 @@ Before using `FastQueue`, ensure you have the following:
 ```cmake
 include(FetchContent)
 FetchContent_Declare(FastQueue
-    GIT_REPOSITORY https://github.com/muhammad-fiaz/FastQueue.git
-    GIT_TAG main)
+ GIT_REPOSITORY https://github.com/muhammad-fiaz/FastQueue.git
+ GIT_TAG main)
 FetchContent_MakeAvailable(FastQueue)
 target_link_libraries(your_target PRIVATE FastQueue::fastqueue)
 ```
@@ -122,9 +121,9 @@ target_link_libraries(your_target PRIVATE FastQueue::fastqueue)
 ```lua
 add_requires("fastqueue")
 target("myapp")
-    set_kind("binary")
-    add_files("src/main.c")
-    add_packages("fastqueue")
+ set_kind("binary")
+ add_files("src/main.c")
+ add_packages("fastqueue")
 ```
 
 ### Method 4: Conan
@@ -159,22 +158,22 @@ cmake --install build
 #include <stdio.h>
 
 static void my_task(void *arg) {
-    printf("Task %d executed\n", *(int *)arg);
+ printf("Task %d executed\n", *(int *)arg);
 }
 
 int main(void) {
-    fq_thread_pool_t *pool = NULL;
-    fq_thread_pool_create_ex(&pool, 4);
+ fq_thread_pool_t *pool = NULL;
+ fq_thread_pool_create_ex(&pool, 4);
 
-    for (int i = 0; i < 100; ++i) {
-        int *id = malloc(sizeof(int));
-        *id = i;
-        fq_thread_pool_submit_fn(pool, my_task, id);
-    }
+ for (int i = 0; i < 100; ++i) {
+ int *id = malloc(sizeof(int));
+ *id = i;
+ fq_thread_pool_submit_fn(pool, my_task, id);
+ }
 
-    fq_thread_pool_wait_idle(pool);
-    fq_thread_pool_shutdown(pool);
-    return 0;
+ fq_thread_pool_wait_idle(pool);
+ fq_thread_pool_shutdown(pool);
+ return 0;
 }
 ```
 
@@ -185,29 +184,29 @@ int main(void) {
 #include <stdio.h>
 
 static void compute(void *arg) {
-    long *result = (long *)arg;
-    *result = (*result) * (*result);
+ long *result = (long *)arg;
+ *result = (*result) * (*result);
 }
 
 int main(void) {
-    fq_scheduler_t *scheduler = NULL;
-    fq_scheduler_config_t cfg;
-    fq_scheduler_config_default(&cfg);
-    cfg.thread_count = 4;
-    fq_scheduler_create(&scheduler, &cfg);
+ fq_scheduler_t *scheduler = NULL;
+ fq_scheduler_config_t cfg;
+ fq_scheduler_config_default(&cfg);
+ cfg.thread_count = 4;
+ fq_scheduler_create(&scheduler, &cfg);
 
-    long value = 42;
-    fq_task_t *task = NULL;
-    fq_future_t *future = NULL;
-    fq_task_create(&task, compute, &value, NULL);
-    fq_scheduler_submit_with_future(scheduler, task, &future);
+ long value = 42;
+ fq_task_t *task = NULL;
+ fq_future_t *future = NULL;
+ fq_task_create(&task, compute, &value, NULL);
+ fq_scheduler_submit_with_future(scheduler, task, &future);
 
-    fq_future_wait(future);
-    printf("42 squared = %ld\n", value);
+ fq_future_wait(future);
+ printf("42 squared = %ld\n", value);
 
-    fq_future_destroy(future);
-    fq_scheduler_shutdown(scheduler);
-    return 0;
+ fq_future_destroy(future);
+ fq_scheduler_shutdown(scheduler);
+ return 0;
 }
 ```
 
@@ -218,19 +217,19 @@ int main(void) {
 #include <cstdio>
 
 int main() {
-    fq_thread_pool_t *pool = nullptr;
-    fq_thread_pool_create_ex(&pool, 4);
+ fq_thread_pool_t *pool = nullptr;
+ fq_thread_pool_create_ex(&pool, 4);
 
-    for (int i = 0; i < 50; ++i) {
-        int *id = new int(i);
-        fq_thread_pool_submit_fn(pool, [](void *arg) {
-            std::printf("Task %d\n", *static_cast<int *>(arg));
-        }, id);
-    }
+ for (int i = 0; i < 50; ++i) {
+ int *id = new int(i);
+ fq_thread_pool_submit_fn(pool, [](void *arg) {
+ std::printf("Task %d\n", *static_cast<int *>(arg));
+ }, id);
+ }
 
-    fq_thread_pool_wait_idle(pool);
-    fq_thread_pool_shutdown(pool);
-    return 0;
+ fq_thread_pool_wait_idle(pool);
+ fq_thread_pool_shutdown(pool);
+ return 0;
 }
 ```
 
@@ -311,3 +310,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).

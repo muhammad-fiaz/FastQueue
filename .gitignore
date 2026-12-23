@@ -5,7 +5,6 @@ cmake-build-*/
 
 # IDE files
 .vs/
-.vscode/
 .idea/
 *.user
 *.suo
@@ -50,3 +49,4 @@ vcpkg_installed/
 # OS files
 .DS_Store
 Thumbs.db
+config.bat
